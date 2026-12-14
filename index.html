@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEOX MOTION</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090b12;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 20px;
+  background: #121624;
+  border-bottom: 1px solid #292f40;
+}
+
+header h1 {
+  margin: 0;
+  color: #6c8cff;
+  letter-spacing: 2px;
+}
+
+header p {
+  color: #aaa;
+  font-size: 13px;
+}
+
+main {
+  padding: 18px;
+  max-width: 850px;
+  margin: auto;
+}
+
+.panel {
+  background: #151a29;
+  padding: 16px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  border: 1px solid #292f40;
+}
+
+h3 {
+  margin-top: 0;
+  color: #91a9ff;
+}
+
+button, .upload {
+  background: #4169f5;
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  background: #6384ff;
+}
+
+.upload {
+  display: inline-block;
+  margin-bottom: 14px;
+}
+
+input[type=file] {
+  display: none;
+}
+
+video {
+  width: 100%;
+  max-height: 400px;
+  background: black;
+  border-radius: 10px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #6384ff;
+}
+
+select {
+  background: #252c40;
+  color: white;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+}
+
+.status {
+  color: #70e6a2;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NEOX MOTION</h1>
+  <p>AI-Powered Video Editing Studio</p>
+</header>
+
+<main>
+
+  <section class="panel">
+    <h3>🎬 Video Workspace</h3>
+
+    <label class="upload" for="videoFile">
+      + Import Video
+    </label>
+
+    <input type="file" id="videoFile" accept="video/*">
+
+    <video id="video" controls playsinline>
+    </video>
+
+    <p id="status" class="status">
+      Ready to create something amazing.
+    </p>
+  </section>
+
+  <section class="panel">
+    <h3>⚡ Editing Controls</h3>
+
+    <div class="controls">
+      <button onclick="playVideo()">▶ Play</button>
+      <button onclick="pauseVideo()">⏸ Pause</button>
+      <button onclick="resetVideo()">↺ Reset</button>
+    </div>
+
+    <p>Playback Speed</p>
+    <select id="speed" onchange="changeSpeed()">
+      <option value="0.5">0.5x</option>
+      <option value="1" selected>1x Normal</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+
+    <p>Brightness</p>
+    <input type="range" id="brightness"
+      min="50" max="200" value="100"
+      oninput="applyFilters()">
+
+    <p>Contrast</p>
+    <input type="range" id="contrast"
+      min="50" max="200" value="100"
+      oninput="applyFilters()">
+
+    <p>Saturation</p>
+    <input type="range" id="saturation"
+      min="0" max="200" value="100"
+      oninput="applyFilters()">
+
+    <button onclick="resetFilters()">
+      Reset Effects
+    </button>
+  </section>
+
+  <section class="panel">
+    <h3>✂️ Video Timeline</h3>
+
+    <p>Video Position</p>
+    <input type="range" id="timeline"
+      min="0" max="100" value="0"
+      oninput="seekVideo()">
+
+    <p id="time">00:00 / 00:00</p>
+  </section>
+
+  <section class="panel">
+    <h3>🚀 Project Status</h3>
+    <p>NEOX MOTION V1</p>
+    <p class="status">Video preview and basic editing enabled.</p>
+  </section>
+
+</main>
+
+<footer>
+  NEOX MOTION © 2026
+  <br> Create Without Limits.
+</footer>
+
+<script>
+const video = document.getElementById("video");
+const fileInput = document.getElementById("videoFile");
+const statusText = document.getElementById("status");
+
+fileInput.addEventListener("change", function() {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (video.dataset.url) {
+    URL.revokeObjectURL(video.dataset.url);
+  }
+
+  const url = URL.createObjectURL(file);
+  video.dataset.url = url;
+  video.src = url;
+  video.load();
+
+  statusText.textContent = "Video imported successfully!";
+});
+
+function playVideo() {
+  if (video.src) video.play();
+}
+
+function pauseVideo() {
+  video.pause();
+}
+
+function resetVideo() {
+  video.pause();
+  video.currentTime = 0;
+}
+
+function changeSpeed() {
+  video.playbackRate =
+    Number(document.getElementById("speed").value);
+}
+
+function applyFilters() {
+  const b = document.getElementById("brightness").value;
+  const c = document.getElementById("contrast").value;
+  const s = document.getElementById("saturation").value;
+
+  video.style.filter =
+    `brightness(${b}%) contrast(${c}%) saturate(${s}%)`;
+}
+
+function resetFilters() {
+  document.getElementById("brightness").value = 100;
+  document.getElementById("contrast").value = 100;
+  document.getElementById("saturation").value = 100;
+  applyFilters();
+}
+
+function seekVideo() {
+  if (!video.duration) return;
+
+  video.currentTime =
+    (document.getElementById("timeline").value / 100)
+    * video.duration;
+}
+
+video.addEventListener("timeupdate", function() {
+  if (!video.duration) return;
+
+  document.getElementById("timeline").value =
+    (video.currentTime / video.duration) * 100;
+
+  document.getElementById("time").textContent =
+    formatTime(video.currentTime) + " / " +
+    formatTime(video.duration);
+});
+
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+
+  return String(m).padStart(2, "0") + ":" +
+         String(s).padStart(2, "0");
+}
+</script>
+
+</body>
+</html>
