@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070a08">
+<title>NEOX MOTION — Account</title>
+<style>
+:root{color-scheme:dark;--line:#29372b;--green:#a4ff35;--muted:#a3ada2;--white:#f5f8f3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#183018 0,transparent 38%),linear-gradient(145deg,#050706,#0a100b 55%,#050706);color:var(--white);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;display:flex;justify-content:center;padding:24px 15px 34px}
+body.light{color-scheme:light;--line:#d7e1d3;--green:#65b900;--muted:#5e6b5c;--white:#142014;background:radial-gradient(ellipse at 50% 12%,#e1f6d2 0,transparent 40%),#f4f7f1}
+.shell{width:min(100%,520px);margin:auto}.top{display:flex;justify-content:flex-end;margin-bottom:12px}
+.theme{border:1px solid var(--line);background:#101612;color:var(--white);border-radius:30px;padding:9px 14px;cursor:pointer}
+.brand{text-align:center;margin:8px 0 24px}.mark{width:76px;height:76px;margin:0 auto 12px;border:1px solid #527c37;border-radius:22px;display:grid;place-items:center;color:var(--green);font-size:48px;font-weight:900;transform:rotate(-4deg);box-shadow:0 0 34px #8aff2420,inset 0 0 20px #8aff2410}
+.brand h1{font-size:clamp(27px,7vw,36px);letter-spacing:.13em;margin:0;font-weight:850}.brand h1 span{color:var(--green)}.tag{margin:9px 0 0;color:var(--muted);font-size:11px;letter-spacing:.28em}
+.panel{border:1px solid #527b3b;border-radius:24px;padding:clamp(21px,6vw,34px);background:linear-gradient(145deg,#111a13ed,#080c09f5);box-shadow:0 0 36px #91ff2414,0 24px 70px #0008}
+body.light .panel{background:#ffffffed;box-shadow:0 18px 50px #24451b18}
+h2{text-align:center;font-size:29px;margin:0 0 8px}.sub{text-align:center;color:var(--muted);margin:0 0 25px;font-size:14px}
+.field{margin:14px 0}label{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+input{width:100%;padding:15px;border:1px solid var(--line);border-radius:13px;background:#080d09;color:var(--white);font-size:16px;outline:none}
+body.light input{background:#f8fbf6}input:focus{border-color:var(--green);box-shadow:0 0 0 3px #a4ff3520}
+.passrow{display:flex;gap:8px}.passrow input{flex:1;min-width:0}.show{border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--muted);padding:0 13px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin:15px 0 20px}.remember{display:flex;align-items:center;gap:8px;color:var(--muted)}.remember input{width:16px;height:16px;accent-color:var(--green)}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+.primary{width:100%;border:0;border-radius:14px;padding:16px;background:linear-gradient(100deg,#74d51b,#b5ff38);color:#071004;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 8px 28px #9aff3028}
+.primary:focus-visible,.social:focus-visible,.theme:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.or{display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px;margin:23px 0 16px}.or:before,.or:after{content:"";height:1px;background:var(--line);flex:1}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.social{border:1px solid var(--line);border-radius:12px;padding:13px 5px;background:#0b100c;color:var(--white);font-size:13px;cursor:pointer}
+body.light .social{background:#f8fbf6}.switch{text-align:center;border:1px solid var(--line);border-radius:30px;padding:15px 10px;margin-top:22px;color:var(--muted);font-size:14px}.switch a{font-weight:700;margin-left:5px}
+.view[hidden]{display:none}.back{display:inline-block;margin:0 0 18px;font-size:13px}
+.notice{display:none;margin:15px 0 0;padding:12px 14px;border:1px solid #718f45;border-radius:12px;color:var(--white);background:#182414;font-size:13px;line-height:1.5}.notice.show{display:block}
+.foot{text-align:center;color:#758071;font-size:11px;letter-spacing:.2em;margin:24px 0 0}.small{text-align:center;color:var(--muted);font-size:12px;line-height:1.5;margin:16px 0 0}
+@media(max-width:380px){.socials{grid-template-columns:repeat(2,1fr)}.meta{font-size:12px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<div class="top"><button class="theme" id="theme" type="button">☼ / ☾</button></div>
+<header class="brand"><div class="mark" aria-hidden="true">N</div><h1>NEOX <span>MOTION</span></h1><p class="tag">CREATE • EDIT • INSPIRE</p></header>
+<section class="panel">
+<section class="view" id="loginView">
+<h2>Welcome Back</h2><p class="sub">Sign in to continue your creative journey</p>
+<form id="loginForm">
+<div class="field"><label for="loginEmail">Email address</label><input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<div class="field"><label for="loginPassword">Password</label><div class="passrow"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password" minlength="8" required><button class="show" type="button" data-toggle="loginPassword">Show</button></div></div>
+<div class="meta"><label class="remember"><input type="checkbox" id="remember"> Remember me</label><a href="#" data-view="forgotView">Forgot password?</a></div>
+<button class="primary" type="submit">Sign In</button></form>
+<div class="or">or continue with</div>
+<div class="socials"><button class="social" type="button" data-provider="Google">Google</button><button class="social" type="button" data-provider="Facebook">Facebook</button><button class="social" type="button" data-provider="X">X</button><button class="social" type="button" data-provider="Apple">Apple</button></div>
+<div class="switch">Don't have an account? <a href="#" data-view="registerView">Create Account</a></div>
+</section>
+<section class="view" id="registerView" hidden>
+<a class="back" href="#" data-view="loginView">← Back to sign in</a><h2>Create Account</h2><p class="sub">Start making something extraordinary</p>
+<form id="registerForm">
+<div class="field"><label for="fullName">Full name</label><input id="fullName" autocomplete="name" placeholder="Your name" required></div>
+<div class="field"><label for="registerEmail">Email address</label><input id="registerEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+<div class="field"><label for="registerPassword">Create password</label><input id="registerPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></div>
+<button class="primary" type="submit">Create Account</button></form>
+<p class="small">By continuing, you agree to use NEOX MOTION responsibly.</p>
+<div class="switch">Already have an account? <a href="#" data-view="loginView">Sign In</a></div>
+</section>
+<section class="view" id="forgotView" hidden>
+<a class="back" href="#" data-view="loginView">← Back to sign in</a><h2>Reset Password</h2><p class="sub">Enter your email to start the password reset process.</p>
+<form id="forgotForm"><div class="field"><label for="resetEmail">Email address</label><input id="resetEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div><button class="primary" type="submit">Send Reset Link</button></form>
+</section>
+<div class="notice" id="notice" role="status" aria-live="polite"></div>
+</section>
+<footer class="foot">NEOX MOTION • POWERED BY CREATIVITY</footer>
+</main>
+<script>
+(function(){
+const views=['loginView','registerView','forgotView'],notice=document.getElementById('notice');
+function showView(id){views.forEach(v=>document.getElementById(v).hidden=v!==id);notice.classList.remove('show')}
+document.querySelectorAll('[data-view]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();showView(link.dataset.view)}));
+document.querySelectorAll('[data-toggle]').forEach(button=>button.addEventListener('click',()=>{const field=document.getElementById(button.dataset.toggle);field.type=field.type==='password'?'text':'password';button.textContent=field.type==='password'?'Show':'Hide'}));
+function message(text){notice.textContent=text;notice.classList.add('show')}
+document.getElementById('theme').addEventListener('click',()=>document.body.classList.toggle('light'));
+['loginForm','registerForm','forgotForm'].forEach(id=>document.getElementById(id).addEventListener('submit',e=>{e.preventDefault();message('Authentication is not connected yet. No password was sent or stored. Secure sign-in setup is the next step.')})); 
+document.querySelectorAll('[data-provider]').forEach(button=>button.addEventListener('click',()=>message(button.dataset.provider+' sign-in will be enabled after its secure provider is configured.')));
+})();
+</script>
+</body>
+</html>
